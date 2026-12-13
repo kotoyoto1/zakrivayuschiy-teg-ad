@@ -12,6 +12,7 @@
     --color-main: #000000;
     --color-background: #ffffff;
     --label-stroke-color: #ffffff;
+    --overlay-color: rgb(0 0 0 / 75%);
 
     /* Рамка, ширина блоков и отступы */
     --border-width: 2px;

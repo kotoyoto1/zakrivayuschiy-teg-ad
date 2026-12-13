@@ -184,3 +184,52 @@
   inline-size: 21px;
   block-size: 21px;
 }
+
+/* Диалоговое окно */
+.dialog {
+  box-sizing: border-box;
+  padding: 28px;
+  background-color: var(--color-background);
+  border: var(--border-width) solid var(--color-main);
+  color: var(--color-main);
+}
+
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.dialog::backdrop {
+  background-color: var(--overlay-color);
+}
+
+.dialog__content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.dialog__icon {
+  flex-shrink: 0;
+  inline-size: 39px;
+  block-size: 39px;
+}
+
+.dialog__text {
+  margin: 0;
+  inline-size: 234px;
+  font-family: var(--font-accent);
+  font-size: 14px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.dialog__form {
+  margin: 0;
+}
+
+.dialog__button {
+  inline-size: 100%;
+  block-size: 38px;
+}
