@@ -140,11 +140,20 @@
 }
 
 .card__icon-button {
+  transition: border-color 0.3s ease;
   padding: 5px;
   background: none;
   border: 2px solid transparent;
   line-height: 0;
   cursor: pointer;
+}
+
+.card__icon-button:focus {
+  outline: none;
+}
+
+.card__icon-button:focus-visible {
+  border-color: var(--color-main);
 }
 
 .like-icon {
@@ -154,6 +163,9 @@
 }
 
 .button {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
@@ -166,6 +178,26 @@
   line-height: 0.9;
   color: var(--color-main);
   cursor: pointer;
+  transition: box-shadow 0.3s ease;
+}
+
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--button-effect-color);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease-in-out;
+  z-index: -1;
+}
+
+.button:hover::before {
+  transform: translateX(0);
+}
+
+.button:focus {
+  outline: none;
+  box-shadow: 2px 2px 0 var(--color-main);
 }
 
 .card__like-button {
@@ -180,6 +212,9 @@
 }
 
 .save-button__icon {
+  position: relative;
+  z-index: 1;
+  mix-blend-mode: difference;
   flex-shrink: 0;
   inline-size: 21px;
   block-size: 21px;
@@ -232,4 +267,61 @@
 .dialog__button {
   inline-size: 100%;
   block-size: 38px;
+}
+
+/* Адаптация для мобильных устройств */
+@media (width <=375px) {
+  .save-button {
+    flex-direction: column;
+    block-size: auto;
+  }
+}
+
+/* Фильтры для изображений карточек */
+
+/* Любопытство — усиливаем насыщенность цветов */
+.card__image--curiosity {
+  filter: saturate(100%);
+}
+
+/* Страх — делаем изображение чёрно-белым и контрастным */
+.card__image--fear {
+  filter: grayscale(100%) contrast(130%);
+}
+
+/* Сомнения — добавляем лёгкий эффект старины */
+.card__image--doubt {
+  filter: sepia(35%);
+}
+
+/* Перфекционизм — усиливаем контраст */
+.card__image--perfectionism {
+  filter: contrast(140%);
+}
+
+/* Поддержка — делаем цвета теплее и насыщеннее */
+.card__image--support {
+  filter: sepia(20%) saturate(120%);
+}
+
+/* Азарт — слегка усиливаем яркость */
+.card__image--excitement {
+  filter: brightness(115%);
+}
+
+/* Усталость — немного затемняем изображение */
+.card__image--tiredness {
+  filter: brightness(75%) saturate(80%);
+}
+
+/* Уверенность — усиливаем яркость и насыщенность */
+.card__image--confidence {
+  filter: brightness(110%) saturate(135%);
+}
+
+.button__text {
+  position: relative;
+  z-index: 1;
+  color: var(--button-text-color);
+  mix-blend-mode: difference;
 }

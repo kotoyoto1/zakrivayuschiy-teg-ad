@@ -9,6 +9,8 @@
     --font-weight-title: 785;
 
     /* Цвета */
+    --button-text-color: #ffffff;
+    --button-effect-color: #000000;
     --color-main: #000000;
     --color-background: #ffffff;
     --label-stroke-color: #ffffff;
