@@ -16,6 +16,9 @@
     --button-text-color: #ffffff;
     --button-effect-color: #000000;
 
+    /* Цвета для анимации сердца */
+    --contour-color: #000000;
+    --animation-fill-color: #ff0000;
     /* Рамка, ширина блоков и отступы */
     --border-width: 2px;
     --block-width: clamp(320px, 100%, 700px);
