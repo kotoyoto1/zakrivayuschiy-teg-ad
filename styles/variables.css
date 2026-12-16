@@ -9,21 +9,38 @@
     --font-weight-title: 785;
 
     /* Цвета */
-    --button-text-color: #ffffff;
-    --button-effect-color: #000000;
     --color-main: #000000;
     --color-background: #ffffff;
     --label-stroke-color: #ffffff;
     --overlay-color: rgb(0 0 0 / 75%);
+    --button-text-color: #ffffff;
+    --button-effect-color: #000000;
 
     /* Рамка, ширина блоков и отступы */
     --border-width: 2px;
     --block-width: clamp(320px, 100%, 700px);
     --card-gap: 25px;
 
+    /* Кнопка «Сохранить на память» */
+    --save-button-height: 55px;
+    --save-icon-size: 21px;
+
+    /* Диалоговое окно */
+    --dialog-width: fit-content;
+    --dialog-padding: 28px;
+
     /* Фон страницы */
     --page-background:
         repeating-linear-gradient(to right, #d3d3d3 0 2px, transparent 2px 4px),
         repeating-linear-gradient(to bottom, #d3d3d3 0 2px, transparent 2px 4px),
         linear-gradient(to bottom, #e7e7e7 0.01%, #1a1a1a 100%);
+}
+
+@media (width <=375px) {
+    :root {
+        --dialog-width: calc(100vw - 34px);
+        --dialog-padding: 28px 38px;
+        --save-button-height: 84px;
+        --save-icon-size: 28px;
+    }
 }

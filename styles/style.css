@@ -28,7 +28,7 @@
   inline-size: var(--block-width);
   margin-block: 100px 0;
   margin-inline: auto;
-  padding-block: clamp(122px, 112.8px + 2.46vw, 130px);
+  padding-block: clamp(120px, 110.8px + 2.46vw, 128px);
   background-color: var(--color-background);
   border: var(--border-width) solid var(--color-main);
 }
@@ -90,6 +90,48 @@
   border-block: var(--border-width) solid var(--color-main);
 }
 
+/* Фильтры для изображений карточек */
+
+/* Любопытство: цвета ярче */
+.card__image--curiosity {
+  filter: saturate(140%);
+}
+
+/* Страх: чёрно-белое и контрастное */
+.card__image--fear {
+  filter: grayscale(100%) contrast(130%);
+}
+
+/* Сомнения: лёгкий эффект старины */
+.card__image--doubt {
+  filter: sepia(35%);
+}
+
+/* Перфекционизм: резкий контраст */
+.card__image--perfectionism {
+  filter: contrast(140%);
+}
+
+/* Поддержка: тёплые и насыщенные цвета */
+.card__image--support {
+  filter: sepia(20%) saturate(120%);
+}
+
+/* Азарт: ярче */
+.card__image--excitement {
+  filter: brightness(115%);
+}
+
+/* Усталость: темнее и тусклее */
+.card__image--tiredness {
+  filter: brightness(75%) saturate(80%);
+}
+
+/* Уверенность: светлее и насыщеннее */
+.card__image--confidence {
+  filter: brightness(110%) saturate(135%);
+}
+
 .card__label {
   position: absolute;
   inset-block-start: 25px;
@@ -139,13 +181,14 @@
   gap: 3px;
 }
 
+/* Кнопка-обёртка сердца */
 .card__icon-button {
-  transition: border-color 0.3s ease;
   padding: 5px;
   background: none;
   border: 2px solid transparent;
   line-height: 0;
   cursor: pointer;
+  transition: border-color 0.3s ease;
 }
 
 .card__icon-button:focus {
@@ -162,6 +205,7 @@
   block-size: 24px;
 }
 
+/* Кнопки Like, «Сохранить на память», «ОК» */
 .button {
   position: relative;
   overflow: hidden;
@@ -185,10 +229,10 @@
   content: "";
   position: absolute;
   inset: 0;
+  z-index: -1;
   background-color: var(--button-effect-color);
   transform: translateX(-100%);
   transition: transform 0.5s ease-in-out;
-  z-index: -1;
 }
 
 .button:hover::before {
@@ -200,6 +244,13 @@
   box-shadow: 2px 2px 0 var(--color-main);
 }
 
+.button__text {
+  position: relative;
+  z-index: 1;
+  color: var(--button-text-color);
+  mix-blend-mode: difference;
+}
+
 .card__like-button {
   inline-size: 130px;
   block-size: 38px;
@@ -207,23 +258,26 @@
 
 .save-button {
   gap: 8px;
-  block-size: 55px;
+  block-size: var(--save-button-height);
   padding: 15px 20px;
 }
 
 .save-button__icon {
   position: relative;
   z-index: 1;
-  mix-blend-mode: difference;
   flex-shrink: 0;
-  inline-size: 21px;
-  block-size: 21px;
+  inline-size: var(--save-icon-size);
+  block-size: var(--save-icon-size);
+  color: var(--button-text-color);
+  mix-blend-mode: difference;
 }
 
 /* Диалоговое окно */
 .dialog {
   box-sizing: border-box;
-  padding: 28px;
+  inline-size: var(--dialog-width);
+  max-inline-size: 100%;
+  padding: var(--dialog-padding);
   background-color: var(--color-background);
   border: var(--border-width) solid var(--color-main);
   color: var(--color-main);
@@ -273,55 +327,5 @@
 @media (width <=375px) {
   .save-button {
     flex-direction: column;
-    block-size: auto;
   }
-}
-
-/* Фильтры для изображений карточек */
-
-/* Любопытство — усиливаем насыщенность цветов */
-.card__image--curiosity {
-  filter: saturate(100%);
-}
-
-/* Страх — делаем изображение чёрно-белым и контрастным */
-.card__image--fear {
-  filter: grayscale(100%) contrast(130%);
-}
-
-/* Сомнения — добавляем лёгкий эффект старины */
-.card__image--doubt {
-  filter: sepia(35%);
-}
-
-/* Перфекционизм — усиливаем контраст */
-.card__image--perfectionism {
-  filter: contrast(140%);
-}
-
-/* Поддержка — делаем цвета теплее и насыщеннее */
-.card__image--support {
-  filter: sepia(20%) saturate(120%);
-}
-
-/* Азарт — слегка усиливаем яркость */
-.card__image--excitement {
-  filter: brightness(115%);
-}
-
-/* Усталость — немного затемняем изображение */
-.card__image--tiredness {
-  filter: brightness(75%) saturate(80%);
-}
-
-/* Уверенность — усиливаем яркость и насыщенность */
-.card__image--confidence {
-  filter: brightness(110%) saturate(135%);
-}
-
-.button__text {
-  position: relative;
-  z-index: 1;
-  color: var(--button-text-color);
-  mix-blend-mode: difference;
 }
